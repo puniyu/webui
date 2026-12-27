@@ -10,7 +10,7 @@
 		"typecheck": "vue-tsc --noEmit && tsc -p tsconfig.node.json"
 	},
 	"dependencies": {
-		"@puniyu/design": "git+https://github.com/puniyu/design.git#3a0b0f2f5623014b142cafaa7e13f2d0c3f7f3e1",
+		"@puniyu/design": "git+https://github.com/puniyu/design.git#e74e12096359e8983a506bd265bf48c66f926def",
 		"vue": "^3.5.47",
 		"vue-router": "^5.7.7"
 	},

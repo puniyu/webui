@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@puniyu/design':
-        specifier: git+https://github.com/puniyu/design.git#3a0b0f2f5623014b142cafaa7e13f2d0c3f7f3e1
-        version: https://codeload.github.com/puniyu/design/tar.gz/3a0b0f2f5623014b142cafaa7e13f2d0c3f7f3e1(vue@3.5.48(typescript@6.0.3))
+        specifier: git+https://github.com/puniyu/design.git#e74e12096359e8983a506bd265bf48c66f926def
+        version: https://codeload.github.com/puniyu/design/tar.gz/e74e12096359e8983a506bd265bf48c66f926def(vue@3.5.48(typescript@6.0.3))
       vue:
         specifier: ^3.5.47
         version: 3.5.48(typescript@6.0.3)
@@ -642,8 +642,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@puniyu/design@https://codeload.github.com/puniyu/design/tar.gz/3a0b0f2f5623014b142cafaa7e13f2d0c3f7f3e1':
-    resolution: {gitHosted: true, integrity: sha512-JQEN6MTFl9Y/Frr59VsQ3x2V1VhUZ/JuAmVXUzQAyhARGOIBjlbNzTe/oljvgJc4x5yWb7ks1eKjvVaIgfHq1g==, tarball: https://codeload.github.com/puniyu/design/tar.gz/3a0b0f2f5623014b142cafaa7e13f2d0c3f7f3e1}
+  '@puniyu/design@https://codeload.github.com/puniyu/design/tar.gz/e74e12096359e8983a506bd265bf48c66f926def':
+    resolution: {gitHosted: true, integrity: sha512-o0rXiYh3lfLSXVswjKZywhhS0YvfWd5Rwz89geirHJBmtoRhpSi+xVoOk0dCq1L1P7IsyCcDVx11rnYCn4Xkvg==, tarball: https://codeload.github.com/puniyu/design/tar.gz/e74e12096359e8983a506bd265bf48c66f926def}
     version: 0.0.0
     peerDependencies:
       react: ^19.0.0
@@ -1766,7 +1766,7 @@ snapshots:
 
   '@nuxt/schema@4.2.2':
     dependencies:
-      '@vue/shared': 3.5.38
+      '@vue/shared': 3.5.48
       defu: 6.1.7
       pathe: 2.0.3
       pkg-types: 2.3.1
@@ -1955,7 +1955,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@puniyu/design@https://codeload.github.com/puniyu/design/tar.gz/3a0b0f2f5623014b142cafaa7e13f2d0c3f7f3e1(vue@3.5.48(typescript@6.0.3))':
+  '@puniyu/design@https://codeload.github.com/puniyu/design/tar.gz/e74e12096359e8983a506bd265bf48c66f926def(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@floating-ui/dom': 1.8.1
     optionalDependencies:
@@ -2684,7 +2684,7 @@ snapshots:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       acorn: 8.17.0
-      picomatch: 4.0.4
+      picomatch: 4.0.7
       webpack-virtual-modules: 0.6.2
 
   unplugin@3.8.0(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(@volar/typescript@2.4.35(typescript@6.0.3))(@vue/language-core@3.4.4)(jiti@2.7.0)(sass@1.109.0)(typescript@6.0.3)(vue-tsc@3.4.4(typescript@6.0.3))):
