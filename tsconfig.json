@@ -1,28 +1,10 @@
 {
-	"compilerOptions": {
-		"target": "ES2022",
-		"useDefineForClassFields": true,
-		"lib": ["ES2022", "DOM", "DOM.Iterable"],
-		"module": "es2022",
-		"skipLibCheck": true,
-		"paths": {
-			"@/*": ["./src/*"]
-		},
-		"moduleResolution": "bundler",
-		"allowImportingTsExtensions": true,
-		"resolveJsonModule": true,
-		"isolatedModules": true,
-		"noEmit": true,
-		"jsx": "react-jsx",
-		"strict": true,
-		"noUnusedLocals": true,
-		"noUnusedParameters": true,
-		"noFallthroughCasesInSwitch": true
+	"extends": "@vue/tsconfig/tsconfig.dom.json",
+	"compilerOptions": { "types": ["vite/client"], "paths": { "@/*": ["./src/*"] } },
+	"vueCompilerOptions": {
+		"strictTemplates": true,
+		"fallthroughAttributes": true,
+		"dataAttributes": ["data-*"]
 	},
-	"include": ["src", "src/**/*.d.ts"],
-	"references": [
-		{
-			"path": "./tsconfig.node.json"
-		}
-	]
+	"include": ["src/**/*.ts", "src/**/*.vue"]
 }

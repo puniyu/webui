@@ -1,22 +1,25 @@
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
 import viteCompression from 'vite-plugin-compression'
 import { vitePluginVersionMark } from 'vite-plugin-version-mark'
-
-const filePath = path.dirname(fileURLToPath(import.meta.url))
+import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
+	fmt: {
+		useTabs: true,
+		singleQuote: true,
+		semi: false,
+		sortImports: { newlinesBetween: true, partitionByComment: true },
+		sortPackageJson: { sortScripts: true },
+	},
+	lint: { plugins: ['unicorn', 'typescript', 'oxc', 'vue'], categories: { correctness: 'warn' } },
+	optimizeDeps: { exclude: ['@puniyu/design'] },
+	resolve: { tsconfigPaths: true },
 	server: {
-		port: 33730,
+		port: 10722,
 		host: '0.0.0.0',
 	},
 	plugins: [
-		react(),
-		tailwindcss(),
+		vue(),
 		viteCompression({
 			algorithm: 'brotliCompress',
 			ext: '.br',
@@ -28,72 +31,13 @@ export default defineConfig({
 			ifLog: false,
 		}),
 	],
-	resolve: {
-		tsconfigPaths: true,
-	},
 	build: {
 		target: ['chrome107'],
-		outDir: path.join(filePath, 'dist'),
+		outDir: 'dist',
 		cssCodeSplit: true,
 		chunkSizeWarningLimit: 1000,
 		rolldownOptions: {
 			output: {
-				advancedChunks: {
-					groups: [
-						{
-							name: 'vendor-react',
-							test: (moduleId) => {
-								return (
-									moduleId.includes('react') ||
-									moduleId.includes('react-hook-form') ||
-									moduleId.includes('usehooks') ||
-									moduleId.includes('zustand') || 
-									moduleId.includes('jotai')
-								)
-							},
-							priority: 1,
-						},
-						{
-							name: 'vendor-ui',
-							test: (moduleId) => {
-								return (
-									moduleId.includes('@heroui') ||
-									moduleId.includes('motion')
-								)
-							},
-							priority: 2,
-						},
-						{
-							name: 'ui-utils',
-							test: (moduleId) => {
-								return (
-									moduleId.includes('tailwind') ||
-									moduleId.includes('normalize.css')
-								)
-							},
-							priority: 3,
-						},
-						{
-							name: 'components',
-							test: (moduleId) => {
-								return moduleId.includes('/components/')
-							},
-							priority: 4,
-						},
-						{
-							name: (moduleId) => {
-								const pageMatch = moduleId.match(/\/pages\/([^/.]+)/)
-								if (pageMatch) {
-									return `page/${pageMatch[1]}`
-								}
-							},
-							test: (moduleId) => {
-								return moduleId.includes('/pages/')
-							},
-							priority: 5,
-						},
-					],
-				},
 				chunkFileNames: 'assets/js/[name]-[hash].js',
 				entryFileNames: 'assets/js/entry-[hash].js',
 				assetFileNames: (assetInfo) => {

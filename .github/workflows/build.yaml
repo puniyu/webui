@@ -10,15 +10,20 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: 设置 Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: 设置 pnpm
+        uses: pnpm/action-setup@b307475762933b98ed359c036b0e51f26b63b74b
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
         with:
-          bun-version: 'latest'
+          node-version: '26.15.1'
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
 
       - name: 构建 WebUI
-        run: |
-          bun install
-          bun run build
+        run: pnpm build
 
       - name: 上传构建产物
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -1,35 +1,67 @@
-@import 'tailwindcss';
-@import '@heroui/styles';
-@import './font.scss';
+@import './fonts.css';
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-@theme {
-  --color-sakura-50: #fff0f5;
-  --color-sakura-100: #ffe0ec;
-  --color-sakura-200: #ffc2d9;
-  --color-sakura-300: #ff9dbf;
-  --color-sakura-400: #ff6fa0;
-  --color-sakura-500: #ff4d87;
-  --color-sakura-600: #f02070;
-  --color-sakura-700: #c4155a;
-  --color-sakura-800: #9e1249;
-  --color-sakura-900: #7a0f3a;
-  --color-petal-light: #fff5f8;
-  --color-petal-mid: #fde8f0;
-  --color-petal-dark: #f9c6d8;
+:root {
+	font: var(--p-font-body);
+	color-scheme: light dark;
 }
 
-/* 隐藏浏览器默认的密码可见性按钮 */
-input[type='password'] {
-	&::-ms-reveal,
-	&::-ms-clear {
-		display: none;
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+	margin: 0;
+}
+
+body {
+	background: var(--p-background);
+	color: var(--p-foreground);
+	font: inherit;
+}
+
+code,
+pre,
+kbd,
+samp {
+	font: var(--p-font-code);
+}
+
+#app {
+	--entry-gutter: var(--p-spacing-2xl);
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+@media (768px <= width < 1024px) {
+	#app {
+		--entry-gutter: var(--p-spacing-xl);
 	}
-	&::-webkit-credentials-auto-fill-button {
-		visibility: hidden;
+}
+
+@media (width < 768px) {
+	#app {
+		--entry-gutter: var(--p-spacing-lg);
 	}
-	&::-webkit-password-toggle-button {
-		display: none;
-	}
+}
+
+:focus-visible {
+	outline: 2px solid var(--p-focus);
+	outline-offset: 4px;
 }

@@ -1,3 +1,1 @@
-{
-	"recommendations": ["oxc.oxc-vscode"]
-}
+{ "recommendations": ["Vue.volar", "oxc.oxc-vscode"] }
